@@ -1,0 +1,39 @@
+server:
+  address: 'tcp://127.0.0.1:9091'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+authentication_backend:
+  password_change:
+    disable: false
+  password_reset:
+    disable: false
+  file:
+    path: '/data/users.yml'
+    watch: true
+
+session:
+  cookies:
+    - domain: 'mliebman.com'
+      authelia_url: 'https://auth.app.mliebman.com'
+
+access_control:
+  default_policy: 'deny'
+  rules:
+    - domain:
+        - 'auth.app.mliebman.com'
+        - 'auth.int.mliebman.com'
+      policy: 'bypass'
+    - domain: '*.app.mliebman.com'
+      policy: 'two_factor'
+    - domain: '*.int.mliebman.com'
+      policy: 'two_factor'
+
+notifier:
+  smtp:
+    address: 'submission://mail.smtp2go.com:2525'
+    username: 'auth.mliebman.com'
+    sender: 'admin@mliebman.com'
+    startup_check_address: 'michael@mliebman.com'

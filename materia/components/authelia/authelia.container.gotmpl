@@ -1,0 +1,26 @@
+[Unit]
+Description=Authelia authentication portal
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=authelia
+Image=docker.io/authelia/authelia:4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54
+Network=host
+Exec=authelia --config /config/configuration.yml
+Volume=/srv/authelia/data:/data
+Volume={{ m_dataDir "authelia" }}:/config:ro
+{{ secretMount "authelia_session_secret" "/run/secrets/authelia_session_secret" }}
+{{ secretMount "authelia_storage_encryption_key" "/run/secrets/authelia_storage_encryption_key" }}
+{{ secretMount "authelia_reset_password_jwt_secret" "/run/secrets/authelia_reset_password_jwt_secret" }}
+{{ secretMount "authelia_smtp_password" "/run/secrets/authelia_smtp_password" }}
+Environment=AUTHELIA_SESSION_SECRET_FILE=/run/secrets/authelia_session_secret
+Environment=AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE=/run/secrets/authelia_storage_encryption_key
+Environment=AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE=/run/secrets/authelia_reset_password_jwt_secret
+Environment=AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE=/run/secrets/authelia_smtp_password
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
