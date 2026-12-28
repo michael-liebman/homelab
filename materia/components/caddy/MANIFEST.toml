@@ -1,0 +1,15 @@
+Secrets = [
+  "caddy_nfsn_login",
+  "caddy_nfsn_api_key",
+]
+Settings.PreScript = "caddy-validate.sh"
+
+[Defaults]
+caddyImage = "ghcr.io/michael-liebman/homelab-caddy@sha256:66111112c82033b422e674b8476e599848d8c284341d88fe4ae0581f7c2bee46"
+
+[[Services]]
+Service = "caddy.service"
+RestartedBy = [
+  "caddy_nfsn_login",
+  "caddy_nfsn_api_key",
+]

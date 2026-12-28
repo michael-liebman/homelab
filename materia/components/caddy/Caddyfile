@@ -1,0 +1,23 @@
+{
+	email admin@mliebman.com
+	acme_dns nfsn {$NFSN_LOGIN} {$NFSN_API_KEY}
+	auto_https disable_redirects
+}
+
+http://auth.app.mliebman.com {
+	redir https://auth.app.mliebman.com{uri} permanent
+}
+
+auth.app.mliebman.com {
+	reverse_proxy 127.0.0.1:9091
+}
+
+http://auth.int.mliebman.com {
+	bind 172.16.0.1
+	redir https://auth.int.mliebman.com{uri} permanent
+}
+
+auth.int.mliebman.com {
+	bind 172.16.0.1
+	reverse_proxy 127.0.0.1:9091
+}

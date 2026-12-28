@@ -1,0 +1,22 @@
+[Unit]
+Description=Caddy reverse proxy
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+Requires=wg-quick@wg0.service
+
+[Container]
+ContainerName=caddy
+Image={{ .caddyImage }}
+Network=host
+Exec=caddy run --config /etc/caddy/Caddyfile --adapter caddyfile --watch
+Volume=/srv/caddy/data:/data
+Volume=/srv/caddy/config:/config
+Volume={{ m_dataDir "caddy" }}:/etc/caddy:ro
+{{ secretEnv "caddy_nfsn_login" "NFSN_LOGIN" }}
+{{ secretEnv "caddy_nfsn_api_key" "NFSN_API_KEY" }}
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
