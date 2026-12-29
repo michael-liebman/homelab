@@ -5,10 +5,18 @@
     "mergeConfidence:all-badges",
     ":automergeMinor"
   ],
-  "schedule": [
-    "* 0-3 * * 4"
-  ],
-  "automergeSchedule": [
-    "* 0-3 * * 4"
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "ghcr.io/gethomepage/homepage",
+        "docker.n8n.io/n8nio/n8n"
+      ],
+      "minimumReleaseAge": null,
+      "schedule": [
+        "* * * * 4"
+      ],
+      "automerge": false
+    }
   ]
 }

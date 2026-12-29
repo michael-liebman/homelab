@@ -2,17 +2,26 @@ name: Validate Configurations
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  validate-configuration:  
+  validate-configuration:
     name: Validate Configuration
     runs-on: ubuntu-26.04
     permissions:
-      issues: write
-      contents: read
+      contents: read # Read repository contents for checkout
+      issues: write # KICS posts its PR report as an issue comment
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: run kics Scan
-        uses: checkmarx/kics-github-action@v2.2.1
+        uses: checkmarx/kics-github-action@5452991e26981bafd49ea1b871c116e49b27fdb7 # v2.2.3
         with:
           path: '.'
           output_path: myResults/
