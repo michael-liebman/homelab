@@ -15,10 +15,10 @@ auth.app.mliebman.com {
 
 http://auth.int.mliebman.com {
 	bind 172.16.0.1
-	redir https://auth.int.mliebman.com{uri} permanent
+	redir https://auth.app.mliebman.com{uri} permanent
 }
 
 auth.int.mliebman.com {
 	bind 172.16.0.1
-	reverse_proxy 127.0.0.1:9091
+	redir https://auth.app.mliebman.com{uri} permanent
 }
