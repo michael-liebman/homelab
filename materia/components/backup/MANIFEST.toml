@@ -1,0 +1,14 @@
+Secrets = [
+  "backup_restic_repository",
+  "backup_restic_password",
+]
+
+[Defaults]
+backupImage = "ghcr.io/michael-liebman/homelab-backup:0.1.0"
+
+[Settings]
+NoRestart = true
+
+[[Services]]
+Service = "backup.timer"
+Type = "unit"

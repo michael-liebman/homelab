@@ -1,0 +1,15 @@
+[Unit]
+Description=Restic backup of svr01 app state
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=svr01-backup
+Image={{ .backupImage }}
+Network=host
+Exec=/usr/local/bin/backup.sh
+Volume=/srv/authelia/data:/data/authelia:ro
+Volume=/srv/backup/staging:/staging
+Volume={{ m_dataDir "backup" }}/backup.sh:/usr/local/bin/backup.sh:ro
+{{ secretMount "backup_restic_repository" "/run/secrets/restic_repository" }}
+{{ secretMount "backup_restic_password" "/run/secrets/restic_password" }}
