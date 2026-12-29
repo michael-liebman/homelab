@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily svr01 backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target

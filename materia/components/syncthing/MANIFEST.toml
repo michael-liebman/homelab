@@ -1,0 +1,5 @@
+[Defaults]
+syncthingImage = "docker.io/syncthing/syncthing:2.1.7"
+
+[[Services]]
+Service = "syncthing.service"
