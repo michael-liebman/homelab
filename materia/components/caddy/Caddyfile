@@ -9,7 +9,6 @@ http://auth.app.mliebman.com {
 }
 
 auth.app.mliebman.com {
-	invalid_gate_1_7_directive
 	reverse_proxy 127.0.0.1:9091
 }
 
