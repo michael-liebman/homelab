@@ -1,2 +1,2 @@
 [Hosts.svr01]
-Components = ["authelia", "backup", "caddy"]
+Components = ["authelia", "backup", "caddy", "syncthing"]
