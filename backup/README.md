@@ -10,6 +10,8 @@ Daily at 03:30 (+ up to 15 min delay), `backup.timer` on `svr01` starts `backup.
 2. `restic backup --host svr01 --tag authelia /staging/authelia` pushes an encrypted snapshot to BorgBase (Restic REST repo `svr01`). Append-only is ON; the job never runs `forget` or `prune`.
 3. Syncthing on `svr01` sends `/srv/backup/staging` (Send Only) to the home Syncthing instance (Receive Only) at `/var/syncthing-storage/backup/svr01`, which is host `/var/backup/svr01` on the host running the home Syncthing container. This copy is for fast local restores and is not the backup of record.
 
+The Syncthing GUI on `svr01` is published only on `127.0.0.1:8384` and reverse-proxied by Caddy at `http://syncthing-svr01.int.mliebman.com` on the WireGuard address `172.16.0.1`. That hostname must resolve to `172.16.0.1` for WireGuard peers. Set a Syncthing GUI username/password before exposing it to other WireGuard peers.
+
 ### Secrets
 
 | Secret | Where |
