@@ -25,6 +25,11 @@ auth.int.mliebman.com {
 
 http://syncthing-svr01.int.mliebman.com {
 	bind 172.16.0.1
+	redir https://syncthing-svr01.int.mliebman.com{uri} permanent
+}
+
+syncthing-svr01.int.mliebman.com {
+	bind 172.16.0.1
 	reverse_proxy 127.0.0.1:8384 {
 		header_up Host {upstream_hostport}
 	}
