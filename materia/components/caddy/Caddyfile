@@ -2,6 +2,7 @@
 	email admin@mliebman.com
 	acme_dns nfsn {$NFSN_LOGIN} {$NFSN_API_KEY}
 	auto_https disable_redirects
+	persist_config off
 }
 
 http://auth.app.mliebman.com {
